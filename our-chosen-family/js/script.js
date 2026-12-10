@@ -74,11 +74,7 @@ $('.close',sheet).onclick=function(){paper.close()};paper.showModal();sheet.scro
 paper.addEventListener('click',function(e){if(e.target===paper)paper.close()});
 })();
 
-
 const musicFrame = document.getElementById("bgMusic");
-const musicToggle = document.getElementById("musicToggle");
-
-let musicPlaying = false;
 
 document.querySelector("#intro button").addEventListener("click", () => {
     musicFrame.contentWindow.postMessage(
@@ -89,23 +85,6 @@ document.querySelector("#intro button").addEventListener("click", () => {
         }),
         "*"
     );
-
-    musicPlaying = true;
-    musicToggle.textContent = "♫";
-});
-
-musicToggle.addEventListener("click", () => {
-    const command = musicPlaying ? "pauseVideo" : "playVideo";
-
-    musicFrame.contentWindow.postMessage(
-        JSON.stringify({
-            event: "command",
-            func: command,
-            args: []
-        }),
-        "*"
-    );
-
-    musicPlaying = !musicPlaying;
+});!musicPlaying;
     musicToggle.textContent = musicPlaying ? "♫" : "♪";
 });
