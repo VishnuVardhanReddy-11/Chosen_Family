@@ -8,7 +8,7 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var intro=$('#intro');
 function openIntro(){intro.classList.add('open');setTimeout(function(){intro.classList.add('gone');document.body.style.overflow='';},reduce?0:900);}
 document.body.style.overflow='hidden';
-$('#intro button').addEventListener('click',openIntro);
+$('#intro button').addEventListener('click',function(){     openIntro();      var musicFrame = document.getElementById("bgMusic");      musicFrame.contentWindow.postMessage(         JSON.stringify({             event: "command",             func: "playVideo",             args: []         }),         "*"     ); });
 setTimeout(function(){intro.setAttribute('aria-hidden','true')},0);
 
 /* Floating petals (decorative, skipped when reduced motion) */
@@ -75,15 +75,3 @@ paper.addEventListener('click',function(e){if(e.target===paper)paper.close()});
 })();
 
 
-const musicFrame = document.getElementById("bgMusic");
-
-document.querySelector("#intro button").addEventListener("click", () => {
-    musicFrame.contentWindow.postMessage(
-        JSON.stringify({
-            event: "command",
-            func: "playVideo",
-            args: []
-        }),
-        "*"
-    );
-});
