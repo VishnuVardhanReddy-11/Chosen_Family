@@ -33,6 +33,15 @@ $('#top').addEventListener('click',function(){window.scrollTo({top:0,behavior:re
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 $$('.rv').forEach(function(el){io.observe(el)});}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
 
+/* Monthly timeline tabs */
+var monthTabs=$$('.month-tab'),monthPanels=$$('.month-content');
+function selectMonth(name,moveFocus){
+  monthTabs.forEach(function(tab){var active=tab.dataset.month===name;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false');tab.tabIndex=active?0:-1;if(active&&moveFocus)tab.focus();});
+  monthPanels.forEach(function(panel){var active=panel.id===name;panel.hidden=!active;panel.classList.toggle('active',active);if(active&&typeof io!=='undefined'){ $$('.rv',panel).forEach(function(el){if(!el.classList.contains('in'))io.observe(el);}); }});
+}
+monthTabs.forEach(function(tab,index){tab.addEventListener('click',function(){selectMonth(tab.dataset.month,false)});tab.addEventListener('keydown',function(e){var next=index;if(e.key==='ArrowRight')next=(index+1)%monthTabs.length;else if(e.key==='ArrowLeft')next=(index-1+monthTabs.length)%monthTabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=monthTabs.length-1;else return;e.preventDefault();selectMonth(monthTabs[next].dataset.month,true);});});
+selectMonth('september',false);
+
 /* Memory garden gallery + filters */
 var garden=$('#grid'),fbar=$('.filters'),curCat='all',shown=[];
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
