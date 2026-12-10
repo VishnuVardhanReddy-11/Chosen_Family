@@ -73,3 +73,39 @@ L.body.map(function(p){return p.q?'<blockquote>'+p.q+'</blockquote>':'<p>'+p.t+'
 $('.close',sheet).onclick=function(){paper.close()};paper.showModal();sheet.scrollTop=0;})});
 paper.addEventListener('click',function(e){if(e.target===paper)paper.close()});
 })();
+
+
+const musicFrame = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+let musicPlaying = false;
+
+document.querySelector("#intro button").addEventListener("click", () => {
+    musicFrame.contentWindow.postMessage(
+        JSON.stringify({
+            event: "command",
+            func: "playVideo",
+            args: []
+        }),
+        "*"
+    );
+
+    musicPlaying = true;
+    musicToggle.textContent = "♫";
+});
+
+musicToggle.addEventListener("click", () => {
+    const command = musicPlaying ? "pauseVideo" : "playVideo";
+
+    musicFrame.contentWindow.postMessage(
+        JSON.stringify({
+            event: "command",
+            func: command,
+            args: []
+        }),
+        "*"
+    );
+
+    musicPlaying = !musicPlaying;
+    musicToggle.textContent = musicPlaying ? "♫" : "♪";
+});
