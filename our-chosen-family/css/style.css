@@ -186,15 +186,3 @@ footer{text-align:center;padding:1.5rem;font-size:.8rem;background:var(--brown);
     opacity: 0;
     pointer-events: none;
 }
-
-#musicToggle {
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 50%;
-    background: #805b58;
-    color: white;
-    font-size: 23px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px #0002;
-}
