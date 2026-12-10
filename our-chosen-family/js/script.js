@@ -73,3 +73,17 @@ L.body.map(function(p){return p.q?'<blockquote>'+p.q+'</blockquote>':'<p>'+p.t+'
 $('.close',sheet).onclick=function(){paper.close()};paper.showModal();sheet.scrollTop=0;})});
 paper.addEventListener('click',function(e){if(e.target===paper)paper.close()});
 })();
+
+
+const musicFrame = document.getElementById("bgMusic");
+
+document.querySelector("#intro button").addEventListener("click", () => {
+    musicFrame.contentWindow.postMessage(
+        JSON.stringify({
+            event: "command",
+            func: "playVideo",
+            args: []
+        }),
+        "*"
+    );
+});
